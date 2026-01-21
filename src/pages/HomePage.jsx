@@ -5,22 +5,22 @@ const HomePage = () => {
         <main>
             <section className="hero-section">
                 <div className="container">
-                    <div class="hero-slider">
-                        <div class="hero-left">
-                            <div class="hero-info">
-                                <div class="hero-text">
+                    <div className="hero-slider">
+                        <div className="hero-left">
+                            <div className="hero-info">
+                                <div className="hero-text">
                                     <p>#New Trend</p>
                                     <p>Enlight your world. Make yourself more bright.</p>
-                                    <h2 class="hero-title">ABOTAR LIGHTING</h2>
+                                    <h2 className="hero-title">ABOTAR LIGHTING</h2>
                                 </div>
-                                <div class="hero-cta-wrapper">
-                                    <a href="./pages/products.html" class="hero-cta">
+                                <div className="hero-cta-wrapper">
+                                    <Link to="./products" className="hero-cta">
                                         SHOP NOW
-                                    </a>
+                                    </Link>
                                 </div>
                             </div>
                         </div>
-                        <div class="hero-right">
+                        <div className="hero-right">
                             <img src="./images/slider-02-img-01.webp" alt="hero-img1"></img>
                         </div>
                     </div>
