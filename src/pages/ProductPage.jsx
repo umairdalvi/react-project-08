@@ -2,9 +2,15 @@ import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { fetchProducts } from '../features/products/productSlice';
 import ProductCard from '../components/ProductCard';
+import { addProduct } from '../features/cart/cartSlice';
 
 const ProductPage = () => {
     const { products, loading } = useSelector(state => state.products);
+
+    const handleAddToCart = id => {
+        const product = products.find(p => p.id === id);
+        dispatch(addProduct(product));
+    };
 
     const dispatch = useDispatch();
 
@@ -26,10 +32,12 @@ const ProductPage = () => {
                             return (
                                 <ProductCard
                                     key={p.id}
+                                    id={p.id}
                                     name={p.title}
                                     price={p.price}
                                     dsc={p.description}
                                     imgUrl={p.image}
+                                    handleAddToCart={handleAddToCart}
                                 />
                             );
                         })
