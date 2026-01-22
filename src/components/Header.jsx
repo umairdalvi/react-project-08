@@ -1,6 +1,9 @@
+import { useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
 
 const Header = () => {
+    const { cart } = useSelector(state => state.cart);
+
     return (
         <header>
             <div className="container header">
@@ -253,7 +256,7 @@ const Header = () => {
                     <Link to="/cart" className="btn cart-btn" id="cart-btn">
                         <i className="ri-shopping-cart-2-line"></i>
                         <span className="item-count" id="item-count">
-                            0
+                            {cart.length > 0 ? cart.reduce((total, p) => total + p.qty, 0) : 0}
                         </span>
                     </Link>
                     <button className="menu-toggle">
