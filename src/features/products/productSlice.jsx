@@ -1,10 +1,15 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import { createSlice } from '@reduxjs/toolkit';
 import axios from 'axios';
+import toast from 'react-hot-toast';
 
 export const fetchProducts = createAsyncThunk('products/fetchProducts', async () => {
-    const { data } = await axios.get('https://fakestoreapi.com/products');
-    return data;
+    try {
+        const { data } = await axios.get('https://fakestoreapi.com/products');
+        return data;
+    } catch (err) {
+        throw err;
+    }
 });
 
 export const productSlice = createSlice({
@@ -18,6 +23,10 @@ export const productSlice = createSlice({
         builder.addCase(fetchProducts.fulfilled, (state, action) => {
             state.loading = false;
             state.products = action.payload;
+        });
+        builder.addCase(fetchProducts.rejected, state => {
+            state.loading = false;
+            toast.error('Something went wrong. Please try again later.');
         });
     }
 });
